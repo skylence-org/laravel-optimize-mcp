@@ -127,32 +127,10 @@ final class OptimizeServerHttp
 
         // Format the response
         if ($response instanceof \Laravel\Mcp\Response) {
+            // Response::json() and Response::text() both yield text content,
+            // whose string form is the tool's output.
             $content = $response->content();
 
-            // Handle different content types
-            if ($content instanceof \Laravel\Mcp\Content\Json) {
-                return [
-                    'content' => [
-                        [
-                            'type' => 'text',
-                            'text' => json_encode($content->data),
-                        ],
-                    ],
-                ];
-            }
-
-            if ($content instanceof \Laravel\Mcp\Content\Text) {
-                return [
-                    'content' => [
-                        [
-                            'type' => 'text',
-                            'text' => $content->text,
-                        ],
-                    ],
-                ];
-            }
-
-            // Fallback for other content types
             return [
                 'content' => [
                     [
